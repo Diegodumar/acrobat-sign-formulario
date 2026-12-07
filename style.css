@@ -3,15 +3,14 @@
    ========================================================= */
 :root {
   --cor-fundo: #050505;          /* fundo geral da página */
-  --cor-fundo-cartao: #0f0d0d;   /* fundo dos blocos/cartões */
-  --cor-principal: #ff2a2a;      /* vermelho neon (títulos, botões, linhas) */
+  --cor-principal: #ff2a2a;      /* vermelho neon (borda do formulário) */
   --cor-brilho: #ff4d4d;         /* cor do efeito de brilho (glow) */
-  --cor-texto: #f2f2f2;          /* texto principal */
-  --cor-texto-suave: #a8a8a8;    /* textos secundários */
-  --cor-borda: #3a1414;          /* bordas discretas */
+  --cor-texto: #f2f2f2;          /* título */
+  --cor-texto-suave: #a8a8a8;    /* texto da mensagem de boas-vindas */
+  --cor-grade: #2a0f0f;          /* linhas da grade de fundo (estilo circuito) */
 
   --fonte: "Segoe UI", Roboto, Arial, sans-serif;
-  --fonte-codigo: "Consolas", "Courier New", monospace;
+  --altura-formulario: 900px;    /* altura da área do formulário */
 }
 
 /* ===================== Base ===================== */
@@ -24,125 +23,49 @@ body {
   line-height: 1.6;
   /* grade sutil estilo circuito */
   background-image:
-    linear-gradient(var(--cor-borda) 1px, transparent 1px),
-    linear-gradient(90deg, var(--cor-borda) 1px, transparent 1px);
+    linear-gradient(var(--cor-grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cor-grade) 1px, transparent 1px);
   background-size: 60px 60px;
   background-attachment: fixed;
 }
 
-a { color: var(--cor-principal); }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px 60px; }
 
-.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+/* ===================== Boas-vindas ===================== */
+.boas-vindas { text-align: center; padding: 80px 0 40px; }
 
-/* ===================== Topo ===================== */
-header {
-  border-bottom: 1px solid var(--cor-borda);
-  background: rgba(5, 5, 5, 0.85);
-  position: sticky; top: 0; z-index: 10;
-}
-header .container {
-  display: flex; justify-content: space-between; align-items: center;
-  height: 64px;
-}
-.marca {
-  font-family: var(--fonte-codigo);
-  color: var(--cor-principal);
-  text-shadow: 0 0 8px var(--cor-brilho);
-  font-weight: bold; text-decoration: none;
-}
-nav a {
-  color: var(--cor-texto-suave); text-decoration: none;
-  margin-left: 24px; font-size: 0.95rem;
-}
-nav a:hover { color: var(--cor-principal); }
-
-/* ===================== Destaque (hero) ===================== */
-.hero { padding: 110px 0 90px; text-align: center; }
-.etiqueta {
-  font-family: var(--fonte-codigo); font-size: 0.85rem;
-  color: var(--cor-principal); letter-spacing: 2px; text-transform: uppercase;
-}
-.hero h1 {
-  font-size: clamp(2rem, 5vw, 3.4rem); margin: 16px 0;
+.boas-vindas h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  color: var(--cor-texto);
   text-shadow: 0 0 18px var(--cor-brilho);
-}
-.hero p { color: var(--cor-texto-suave); max-width: 640px; margin: 0 auto 36px; }
-
-.botao {
-  display: inline-block; padding: 12px 28px; border-radius: 999px;
-  border: 2px solid var(--cor-principal); color: var(--cor-texto);
-  text-decoration: none; font-weight: 600; margin: 6px;
-  box-shadow: 0 0 14px var(--cor-brilho);
-  transition: background 0.2s;
-}
-.botao:hover, .botao.cheio { background: var(--cor-principal); }
-
-/* ===================== Seções ===================== */
-section { padding: 70px 0; }
-section h2 {
-  font-size: 1.8rem; margin-bottom: 28px;
-  border-left: 4px solid var(--cor-principal); padding-left: 14px;
+  margin-bottom: 16px;
 }
 
-.grade {
-  display: grid; gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-}
-.cartao {
-  background: var(--cor-fundo-cartao);
-  border: 1px solid var(--cor-borda); border-radius: 14px; padding: 24px;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.cartao:hover { border-color: var(--cor-principal); box-shadow: 0 0 16px var(--cor-borda); }
-.cartao h3 { color: var(--cor-principal); margin-bottom: 8px; font-size: 1.1rem; }
-.cartao p { color: var(--cor-texto-suave); font-size: 0.95rem; }
-
-/* passos do fluxo */
-.passos { list-style: none; counter-reset: passo; }
-.passos li {
-  counter-increment: passo; position: relative;
-  padding: 0 0 28px 64px; border-left: 2px solid var(--cor-borda); margin-left: 20px;
-}
-.passos li::before {
-  content: counter(passo);
-  position: absolute; left: -21px; top: 0;
-  width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--cor-fundo); border: 2px solid var(--cor-principal);
-  color: var(--cor-principal); font-weight: bold;
-  box-shadow: 0 0 10px var(--cor-brilho);
-}
-.passos h3 { margin-bottom: 4px; }
-.passos p { color: var(--cor-texto-suave); }
-
-/* prints */
-.prints img, .print-vazio {
-  width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
-  border-radius: 12px; border: 1px solid var(--cor-borda);
-}
-.print-vazio {
-  display: grid; place-items: center;
-  background: var(--cor-fundo-cartao); color: var(--cor-texto-suave);
-  font-family: var(--fonte-codigo); font-size: 0.85rem;
-}
-.prints figcaption { color: var(--cor-texto-suave); font-size: 0.9rem; margin-top: 8px; }
-
-/* tecnologias */
-.tags { display: flex; flex-wrap: wrap; gap: 10px; }
-.tags span {
-  font-family: var(--fonte-codigo); font-size: 0.85rem;
-  padding: 6px 14px; border-radius: 999px;
-  border: 1px solid var(--cor-principal); color: var(--cor-texto);
+.boas-vindas p {
+  color: var(--cor-texto-suave);
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 1.05rem;
 }
 
-/* ===================== Rodapé ===================== */
-footer {
-  border-top: 1px solid var(--cor-borda);
-  padding: 40px 0; text-align: center; color: var(--cor-texto-suave);
+/* ===================== Moldura do formulário ===================== */
+.moldura {
+  border: 2px solid var(--cor-principal);
+  border-radius: 16px;
+  box-shadow: 0 0 22px var(--cor-brilho);
+  overflow: hidden;
+  background: #ffffff; /* fundo branco atrás do formulário */
 }
-footer h2 { border: 0; padding: 0; margin-bottom: 12px; color: var(--cor-texto); }
 
+.moldura iframe {
+  display: block;
+  width: 100%;
+  height: var(--altura-formulario);
+  border: 0;
+}
+
+/* ===================== Celular ===================== */
 @media (max-width: 640px) {
-  nav { display: none; }
-  .hero { padding: 70px 0 60px; }
+  .boas-vindas { padding: 50px 0 30px; }
+  .moldura { border-radius: 10px; }
 }
